@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta http-equiv="Content-Language" content="en" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Time Rocket: Past Simple | Ms. Ramezanzadeh</title>
+  <style>
+    :root {
+      --bg-deep: #060918;
+      --bg-nebula: #0e1633;
+      --panel-bg: rgba(14, 22, 51, 0.94);
+      --border-glow: #38bdf8;
+      --accent-cyan: #22d3ee;
+      --accent-gold: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gate-bg: #1e293b;
+      --gate-border: #60a5fa;
+      --gate-top: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      min-height: -webkit-fill-available;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #15214d 0%, var(--bg-deep) 80%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 500px;
+      height: 100dvh;
+      max-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(8, 13, 34, 0.72);
+      border-left: 1px solid rgba(56, 189, 248, 0.22);
+      border-right: 1px solid rgba(56, 189, 248, 0.22);
+      overflow: hidden;
+    }
+
+    .overlay-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background: rgba(6, 9, 24, 0.94);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      pointer-events: auto;
+    }
+
+    .overlay-screen.hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel-bg);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(56, 189, 248, 0.12);
+      text-align: center;
+      position: relative;
+      z-index: 55;
+    }
+
+    .teacher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .game-title {
+      font-size: clamp(1.5rem, 5.5vw, 2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 15%, #38bdf8 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--accent-cyan);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .rocket-hero {
+      font-size: 2.6rem;
+      margin: 2px 0 10px;
+      display: inline-block;
+      animation: floatRocket 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatRocket {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .input-label span.fa-hint {
+      direction: rtl;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      background: rgba(6, 9, 24, 0.9);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .name-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+      color: #ffffff;
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.48);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      position: relative;
+      z-index: 60;
+      touch-action: manipulation;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .rules-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .rules-box strong {
+      color: var(--accent-gold);
+    }
+
+    /* Game HUD */
+    .hud-top {
+      flex-shrink: 0;
+      padding: 8px 10px 6px;
+      background: rgba(10, 16, 40, 0.94);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      z-index: 15;
+    }
+
+    .hud-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .speed-pill {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .sound-btn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #f8fafc;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .prompt-banner {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.35), rgba(30, 58, 138, 0.5));
+      border: 2px solid var(--accent-cyan);
+      border-radius: 14px;
+      padding: 7px 10px;
+      text-align: center;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
+    }
+
+    .prompt-hint {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #bae6fd;
+      font-weight: 700;
+      margin-bottom: 1px;
+    }
+
+    .prompt-word {
+      font-size: clamp(1.3rem, 5.5vw, 1.65rem);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+    }
+
+    .prompt-word span.verb-highlight {
+      color: var(--accent-gold);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Arena */
+    .arena {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      background:
+        linear-gradient(90deg,
+          transparent 33.1%, rgba(56, 189, 248, 0.16) 33.3%, transparent 33.5%,
+          transparent 66.4%, rgba(56, 189, 248, 0.16) 66.6%, transparent 66.8%
+        );
+    }
+
+    .arena:active {
+      cursor: grabbing;
+    }
+
+    .lane-highlight {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 33.333%;
+      background: radial-gradient(ellipse at 50% 82%, rgba(56, 189, 248, 0.16) 0%, transparent 72%);
+      transition: left 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* Speed Gauge Bar on right edge */
+    .speed-meter-track {
+      position: absolute;
+      right: 6px;
+      top: 16%;
+      bottom: 24%;
+      width: 6px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .speed-meter-fill {
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to top, #38bdf8, #fbbf24);
+      border-radius: 999px;
+      transition: height 0.08s linear;
+    }
+
+    .touch-guide {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(186, 230, 253, 0.7);
+      background: rgba(15, 23, 42, 0.65);
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 6;
+    }
+
+    .gates-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -85px;
+      height: 70px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 8px;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Identical neutral blue gates so students read words instead of colors */
+    .gate {
+      background: linear-gradient(180deg, #1e3a8a 0%, #172554 100%);
+      border: 2px solid var(--gate-border);
+      border-top: 4px solid var(--gate-top);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.75), inset 0 0 12px rgba(96, 165, 250, 0.25);
+    }
+
+    .gate-text {
+      font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.3px;
+    }
+
+    /* Player Rocket */
+    .rocket-wrap {
+      position: absolute;
+      bottom: 34px;
+      width: 33.333%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: left 0.12s cubic-bezier(0.22, 1, 0.36, 1), transform 0.12s ease;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .rocket-body {
+      width: 52px;
+      height: 60px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.65));
+    }
+
+    .thruster {
+      width: 14px;
+      height: 18px;
+      background: linear-gradient(to bottom, #fde047, #f97316, transparent);
+      border-radius: 50%;
+      margin-top: -6px;
+      animation: flame 0.12s infinite alternate;
+      transition: height 0.1s ease, background 0.1s ease;
+    }
+
+    .thruster.boosted {
+      height: 32px;
+      width: 18px;
+      background: linear-gradient(to bottom, #ffffff, #38bdf8, #3b82f6, transparent);
+    }
+
+    @keyframes flame {
+      from { transform: scaleY(0.85) scaleX(0.95); opacity: 0.9; }
+      to { transform: scaleY(1.2) scaleX(1.08); opacity: 1; }
+    }
+
+    .feedback-toast {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+    }
+
+    .feedback-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .feedback-toast.good {
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid #38bdf8;
+      color: #7dd3fc;
+    }
+
+    .feedback-toast.bad {
+      background: rgba(30, 27, 46, 0.96);
+      border: 2px solid #f59e0b;
+      color: #fde68a;
+    }
+
+    /* End Screen Summary */
+    .result-student {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+
+    .stat-box .val {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .review-list {
+      max-height: 150px;
+      overflow-y: auto;
+      text-align: left;
+      background: rgba(6, 9, 24, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+    }
+
+    .teacher-footer {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .shake {
+      animation: arenaShake 0.32s ease;
+    }
+
+    @keyframes arenaShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-4px); }
+    }
+  </style>
+</head>
+<body translate="no" class="notranslate">
+  <canvas id="starfield"></canvas>
+
+  <main class="app-shell">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="overlay-screen">
+      <div class="card">
+        <div class="teacher-badge">👩‍🏫 Teacher: Ms. Ramezanzadeh</div>
+        <h1 class="game-title">TIME ROCKET</h1>
+        <div class="subtitle">Past Simple Space Mission (15 Verbs)</div>
+        <div class="rocket-hero">🚀</div>
+
+        <div class="input-group">
+          <label for="studentNameInput" class="input-label">
+            <span>Student Name</span>
+            <span class="fa-hint">نام دانش‌آموز را بنویسید</span>
+          </label>
+          <input
+            type="text"
+            id="studentNameInput"
+            class="name-input"
+            placeholder="e.g. Sara / علی"
+            maxlength="28"
+            autocomplete="off"
+          />
+          <div id="nameError" class="error-msg"></div>
+        </div>
+
+        <button type="button" id="startBtn" class="btn-primary" onclick="startGame()">START GAME 🚀</button>
+
+        <div class="rules-box">
+          <strong>Controls:</strong> Slide finger <strong>Left / Right</strong> to steer jet. Slide <strong>Up</strong> to speed up or <strong>Down</strong> to slow down &amp; read!
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME HUD -->
+    <header class="hud-top">
+      <div class="hud-stats">
+        <div class="stat-pill" id="livesDisplay">❤️❤️❤️</div>
+        <div class="stat-pill">Verb: <span id="progressDisplay">1 / 15</span></div>
+        <div class="stat-pill speed-pill">⚡ <span id="speedDisplay">1.0x</span></div>
+        <div class="stat-pill">⏱️ <span id="timerDisplay">90s</span></div>
+        <button type="button" id="soundToggleBtn" class="sound-btn" onclick="toggleMute()" title="Toggle Sound">🔊</button>
+      </div>
+      <div class="prompt-banner">
+        <div class="prompt-hint">Fly through the Past Simple form of:</div>
+        <div class="prompt-word">Yesterday I <span class="verb-highlight" id="targetVerb">GO</span></div>
+      </div>
+    </header>
+
+    <!-- FLIGHT ARENA -->
+    <div id="arena" class="arena">
+      <div id="laneHighlight" class="lane-highlight" style="left: 33.333%;"></div>
+      <div id="gatesContainer"></div>
+
+      <div class="speed-meter-track">
+        <div id="speedMeterFill" class="speed-meter-fill"></div>
+      </div>
+
+      <div class="touch-guide">↔ Slide Left/Right to Steer | ↕ Slide Up/Down for Speed</div>
+
+      <div id="rocketWrap" class="rocket-wrap" style="left: 33.333%;">
+        <div class="rocket-body">
+          <svg viewBox="0 0 64 74" width="52" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 44L4 58L18 55L16 44Z" fill="#38bdf8"/>
+            <path d="M48 44L60 58L46 55L48 44Z" fill="#38bdf8"/>
+            <path d="M32 4C21 16 17 32 18 54H46C47 32 43 16 32 4Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5"/>
+            <path d="M32 4C26 11 23 17 22 22H42C41 17 38 11 32 4Z" fill="#2563eb"/>
+            <circle cx="32" cy="34" r="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="30" cy="32" r="2.2" fill="#bae6fd"/>
+            <rect x="24" y="54" width="16" height="6" rx="2" fill="#475569"/>
+          </svg>
+        </div>
+        <div id="thrusterFlame" class="thruster"></div>
+      </div>
+
+      <div id="feedbackToast" class="feedback-toast"></div>
+    </div>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="overlay-screen hidden">
+      <div class="card">
+        <div class="teacher-badge">👩‍🏫 Ms. Ramezanzadeh's Class</div>
+        <h2 class="game-title" id="endTitle">MISSION COMPLETE!</h2>
+        <div class="result-student" id="finalStudentName">Pilot: Student</div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="val" id="finalScore">0</div>
+            <div class="lbl">Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="finalCorrect">0 / 15</div>
+            <div class="lbl">Correct</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="finalAccuracy">0%</div>
+            <div class="lbl">Accuracy</div>
+          </div>
+        </div>
+
+        <div id="reviewList" class="review-list"></div>
+
+        <button type="button" id="playAgainBtn" class="btn-primary" onclick="restartGame()">Play Again 🔄</button>
+        <div class="teacher-footer">Created by Ms. Ramezanzadeh</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Curated 15 Past Simple verbs (regular & irregular) for 12-year-old learners
+    const VERB_POOL = [
+      { base: "GO", correct: "went", distractors: ["goed", "going"] },
+      { base: "BUY", correct: "bought", distractors: ["buyed", "buys"] },
+      { base: "EAT", correct: "ate", distractors: ["eated", "eaten"] },
+      { base: "SEE", correct: "saw", distractors: ["seed", "seen"] },
+      { base: "TAKE", correct: "took", distractors: ["taked", "taken"] },
+      { base: "MAKE", correct: "made", distractors: ["maked", "making"] },
+      { base: "WRITE", correct: "wrote", distractors: ["writed", "written"] },
+      { base: "DRINK", correct: "drank", distractors: ["drinked", "drunk"] },
+      { base: "SWIM", correct: "swam", distractors: ["swimmed", "swum"] },
+      { base: "CATCH", correct: "caught", distractors: ["catched", "catching"] },
+      { base: "PLAY", correct: "played", distractors: ["plaid", "playing"] },
+      { base: "STUDY", correct: "studied", distractors: ["studyed", "studying"] },
+      { base: "STOP", correct: "stopped", distractors: ["stoped", "stopping"] },
+      { base: "VISIT", correct: "visited", distractors: ["visitted", "visiting"] },
+      { base: "WATCH", correct: "watched", distractors: ["watcht", "watching"] }
+    ];
+
+    const TOTAL_VERBS = VERB_POOL.length;
+
+    // DOM Elements
+    const startScreen = document.getElementById("startScreen");
+    const endScreen = document.getElementById("endScreen");
+    const studentNameInput = document.getElementById("studentNameInput");
+    const nameError = document.getElementById("nameError");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+
+    const livesDisplay = document.getElementById("livesDisplay");
+    const progressDisplay = document.getElementById("progressDisplay");
+    const speedDisplay = document.getElementById("speedDisplay");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const targetVerbEl = document.getElementById("targetVerb");
+
+    const arena = document.getElementById("arena");
+    const gatesContainer = document.getElementById("gatesContainer");
+    const rocketWrap = document.getElementById("rocketWrap");
+    const thrusterFlame = document.getElementById("thrusterFlame");
+    const laneHighlight = document.getElementById("laneHighlight");
+    const speedMeterFill = document.getElementById("speedMeterFill");
+    const feedbackToast = document.getElementById("feedbackToast");
+
+    // Game State
+    let studentName = "";
+    let currentLane = 1; // 0 = left, 1 = center, 2 = right
+    let score = 0;
+    let lives = 3;
+    let timeLeft = 90;
+    let isPlaying = false;
+    let isMuted = false;
+    let deck = [];
+    let laneSchedule = [];
+    let currentIndex = 0;
+    let activeWave = null;
+    let animFrameId = null;
+    let timerIntervalId = null;
+    let lastTimestamp = 0;
+    let historyLog = [];
+    let speedMultiplier = 1.0;
+
+    // Audio Synthesizer
+    let audioCtx = null;
+    function initAudio() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx && AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playTone(type) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "move") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(500, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    // Starfield Background
+    const starCanvas = document.getElementById("starfield");
+    const starCtx = starCanvas.getContext("2d");
+    let stars = [];
+
+    function resizeStars() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 55 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.7 + 0.5,
+        s: Math.random() * 0.6 + 0.25
+      }));
+    }
+
+    function drawStars() {
+      starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      starCtx.fillStyle = "#e2e8f0";
+      const speedFactor = isPlaying ? speedMultiplier : 1;
+      for (const st of stars) {
+        st.y += st.s * speedFactor;
+        if (st.y > starCanvas.height) {
+          st.y = 0;
+          st.x = Math.random() * starCanvas.width;
+        }
+        starCtx.globalAlpha = 0.35 + (st.r / 2.4);
+        starCtx.beginPath();
+        starCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        starCtx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+    window.addEventListener("resize", resizeStars);
+    resizeStars();
+    drawStars();
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Generate balanced random target lanes (5 Left, 5 Center, 5 Right) so answers are evenly spread
+    function createBalancedLaneSchedule(count) {
+      const baseLanes = [];
+      for (let i = 0; i < count; i++) {
+        baseLanes.push(i % 3);
+      }
+      let shuffled = shuffleArray(baseLanes);
+      // Avoid 3 consecutive identical lanes
+      for (let i = 2; i < shuffled.length; i++) {
+        if (shuffled[i] === shuffled[i - 1] && shuffled[i] === shuffled[i - 2]) {
+          for (let j = i + 1; j < shuffled.length; j++) {
+            if (shuffled[j] !== shuffled[i]) {
+              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+              break;
+            }
+          }
+        }
+      }
+      return shuffled;
+    }
+
+    function setLane(laneIndex) {
+      const clamped = Math.max(0, Math.min(2, laneIndex));
+      if (clamped !== currentLane) {
+        currentLane = clamped;
+        const leftPercent = currentLane * 33.333;
+        rocketWrap.style.left = leftPercent + "%";
+        laneHighlight.style.left = leftPercent + "%";
+        playTone("move");
+      }
+    }
+
+    function setSpeedMultiplier(mult) {
+      speedMultiplier = Math.max(0.45, Math.min(2.2, mult));
+      speedDisplay.textContent = speedMultiplier.toFixed(1) + "x";
+      const pct = ((speedMultiplier - 0.45) / (2.2 - 0.45)) * 100;
+      speedMeterFill.style.height = Math.max(8, Math.min(100, pct)) + "%";
+      if (speedMultiplier >= 1.35) {
+        thrusterFlame.classList.add("boosted");
+      } else {
+        thrusterFlame.classList.remove("boosted");
+      }
+    }
+
+    function updateHUD() {
+      livesDisplay.textContent = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, 3 - lives));
+      const shownNum = Math.min(currentIndex + 1, TOTAL_VERBS);
+      progressDisplay.textContent = `${shownNum} / ${TOTAL_VERBS}`;
+      timerDisplay.textContent = timeLeft + "s";
+    }
+
+    function showToast(text, isGood) {
+      feedbackToast.textContent = text;
+      feedbackToast.className = "feedback-toast show " + (isGood ? "good" : "bad");
+      clearTimeout(feedbackToast._hideTimer);
+      feedbackToast._hideTimer = setTimeout(() => {
+        feedbackToast.classList.remove("show");
+      }, 950);
+    }
+
+    function spawnWave() {
+      if (currentIndex >= TOTAL_VERBS) {
+        endGame(true);
+        return;
+      }
+
+      const item = deck[currentIndex];
+      const targetLane = laneSchedule[currentIndex];
+      targetVerbEl.textContent = item.base;
+      updateHUD();
+
+      // Place the correct answer in the balanced targetLane and shuffle the two distractors into the remaining lanes
+      const shuffledDistractors = shuffleArray(item.distractors);
+      const options = new Array(3);
+      options[targetLane] = { text: item.correct, isCorrect: true };
+
+      let distIdx = 0;
+      for (let lane = 0; lane < 3; lane++) {
+        if (lane !== targetLane) {
+          options[lane] = { text: shuffledDistractors[distIdx++], isCorrect: false };
+        }
+      }
+
+      const rowEl = document.createElement("div");
+      rowEl.className = "gates-row";
+
+      options.forEach((opt) => {
+        const gate = document.createElement("div");
+        gate.className = "gate";
+        const span = document.createElement("span");
+        span.className = "gate-text";
+        span.textContent = opt.text;
+        gate.appendChild(span);
+        rowEl.appendChild(gate);
+      });
+
+      gatesContainer.innerHTML = "";
+      gatesContainer.appendChild(rowEl);
+
+      activeWave = {
+        el: rowEl,
+        y: -78,
+        options,
+        item,
+        resolved: false,
+        readPauseTimer: 0.65
+      };
+    }
+
+    function gameLoop(timestamp) {
+      if (!isPlaying) return;
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.08);
+      lastTimestamp = timestamp;
+
+      if (activeWave) {
+        const arenaHeight = arena.clientHeight || 500;
+        const rocketTopY = arenaHeight - 104;
+        const baseTravelTime = 5.4;
+        const baseSpeed = (rocketTopY + 78) / baseTravelTime;
+        const effectiveSpeed = baseSpeed * speedMultiplier;
+
+        if (activeWave.readPauseTimer > 0 && speedMultiplier <= 1.15) {
+          activeWave.readPauseTimer -= dt * speedMultiplier;
+          activeWave.y += effectiveSpeed * 0.25 * dt;
+        } else {
+          activeWave.readPauseTimer = 0;
+          activeWave.y += effectiveSpeed * dt;
+        }
+
+        activeWave.el.style.transform = `translateY(${activeWave.y}px)`;
+
+        const gateBottomY = activeWave.y + 68;
+        if (!activeWave.resolved && gateBottomY >= rocketTopY && activeWave.y <= rocketTopY + 46) {
+          activeWave.resolved = true;
+          const chosen = activeWave.options[currentLane];
+          handleGatePass(chosen, activeWave.item);
+        }
+
+        if (activeWave.y > arenaHeight + 25) {
+          currentIndex++;
+          spawnWave();
+        }
+      }
+
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function handleGatePass(chosen, item) {
+      if (chosen.isCorrect) {
+        score += 10;
+        playTone("correct");
+        showToast(`✓ ${item.base} → ${item.correct}`, true);
+        historyLog.push({ base: item.base, user: chosen.text, correct: item.correct, ok: true });
+      } else {
+        lives -= 1;
+        playTone("wrong");
+        arena.classList.remove("shake");
+        void arena.offsetWidth;
+        arena.classList.add("shake");
+        showToast(`✗ Correct: ${item.correct}`, false);
+        historyLog.push({ base: item.base, user: chosen.text, correct: item.correct, ok: false });
+      }
+
+      updateHUD();
+
+      if (lives <= 0) {
+        setTimeout(() => endGame(false), 380);
+      }
+    }
+
+    function startGame() {
+      const rawName = studentNameInput.value.trim();
+      if (!rawName) {
+        nameError.textContent = "Please enter your name / لطفا نام خود را وارد کنید";
+        studentNameInput.focus();
+        return;
+      }
+
+      nameError.textContent = "";
+      studentName = rawName;
+      initAudio();
+
+      score = 0;
+      lives = 3;
+      timeLeft = 90;
+      currentLane = 1;
+      currentIndex = 0;
+      historyLog = [];
+      setSpeedMultiplier(1.0);
+      deck = shuffleArray(VERB_POOL);
+      laneSchedule = createBalancedLaneSchedule(TOTAL_VERBS);
+
+      rocketWrap.style.left = "33.333%";
+      laneHighlight.style.left = "33.333%";
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+
+      isPlaying = true;
+      lastTimestamp = 0;
+      updateHUD();
+      spawnWave();
+
+      clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (!isPlaying) return;
+        timeLeft -= 1;
+        updateHUD();
+        if (timeLeft <= 0) {
+          endGame(false);
+        }
+      }, 1000);
+
+      cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function endGame(completedAll) {
+      isPlaying = false;
+      clearInterval(timerIntervalId);
+      cancelAnimationFrame(animFrameId);
+      setSpeedMultiplier(1.0);
+
+      const correctCount = historyLog.filter((h) => h.ok).length;
+      const accuracy = TOTAL_VERBS > 0 ? Math.round((correctCount / TOTAL_VERBS) * 100) : 0;
+
+      document.getElementById("endTitle").textContent = completedAll ? "MISSION COMPLETE! 🎉" : "GAME OVER 🛸";
+      document.getElementById("finalStudentName").textContent = `Pilot: ${studentName}`;
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("finalCorrect").textContent = `${correctCount} / ${TOTAL_VERBS}`;
+      document.getElementById("finalAccuracy").textContent = `${accuracy}%`;
+
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+      if (historyLog.length === 0) {
+        reviewList.innerHTML = `<div style="text-align:center;color:#94a3b8;">No verbs attempted yet.</div>`;
+      } else {
+        historyLog.forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "review-item";
+          row.innerHTML = `
+            <span><strong>${entry.base}</strong> → ${entry.correct}</span>
+            <span style="color:${entry.ok ? "#38bdf8" : "#fbbf24"};font-weight:700;">
+              ${entry.ok ? "✓ Great" : `✗ (${entry.user})`}
+            </span>
+          `;
+          reviewList.appendChild(row);
+        });
+      }
+
+      endScreen.classList.remove("hidden");
+    }
+
+    function restartGame() {
+      endScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      soundToggleBtn.textContent = isMuted ? "🔇" : "🔊";
+    }
+
+    studentNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startGame();
+      }
+    });
+
+    // Keyboard Controls
+    window.addEventListener("keydown", (e) => {
+      if (!isPlaying) return;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        e.preventDefault();
+        setLane(currentLane - 1);
+      } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        e.preventDefault();
+        setLane(currentLane + 1);
+      } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+        e.preventDefault();
+        setSpeedMultiplier(speedMultiplier + 0.35);
+      } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+        e.preventDefault();
+        setSpeedMultiplier(speedMultiplier - 0.35);
+      }
+    });
+
+    // Direct Touch & Pointer Steering + Vertical Speed Control
+    let isPointerDown = false;
+
+    function handleArenaPointer(clientX, clientY) {
+      if (!isPlaying) return;
+      const rect = arena.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+
+      // Horizontal lane mapping (0, 1, 2)
+      const laneRatio = relX / rect.width;
+      if (laneRatio < 0.333) {
+        setLane(0);
+      } else if (laneRatio < 0.666) {
+        setLane(1);
+      } else {
+        setLane(2);
+      }
+
+      // Vertical speed mapping: top = 2.2x fast boost, bottom = 0.45x slow reading
+      const yRatio = Math.max(0, Math.min(1, relY / rect.height));
+      const newMult = 2.2 - yRatio * (2.2 - 0.45);
+      setSpeedMultiplier(newMult);
+    }
+
+    arena.addEventListener("pointerdown", (e) => {
+      if (!isPlaying) return;
+      isPointerDown = true;
+      handleArenaPointer(e.clientX, e.clientY);
+    });
+
+    arena.addEventListener("pointermove", (e) => {
+      if (!isPlaying || !isPointerDown) return;
+      handleArenaPointer(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (isPointerDown) {
+        isPointerDown = false;
+        setSpeedMultiplier(1.0);
+      }
+    });
+
+    window.addEventListener("pointercancel", () => {
+      if (isPointerDown) {
+        isPointerDown = false;
+        setSpeedMultiplier(1.0);
+      }
+    });
+
+    // Fallback Touch events for older mobile WebViews
+    arena.addEventListener("touchstart", (e) => {
+      if (!isPlaying || !e.touches.length) return;
+      isPointerDown = true;
+      handleArenaPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    arena.addEventListener("touchmove", (e) => {
+      if (!isPlaying || !e.touches.length) return;
+      handleArenaPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    arena.addEventListener("touchend", () => {
+      isPointerDown = false;
+      setSpeedMultiplier(1.0);
+    }, { passive: true });
+  </script>
+</body>
+</html>
